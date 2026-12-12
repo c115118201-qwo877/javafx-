@@ -1,0 +1,184 @@
+/*
+ * 猜數字遊戲的樣式
+ * 以 BMI 計算器的 style.css 為基礎修改：#名稱 對應 Java 裡的 setId()，.名稱 對應 getStyleClass().add()
+ */
+
+/* 全域：字體和背景（淡紫到淡粉的漸層） */
+.root {
+    -fx-font-family: "Microsoft JhengHei", "Segoe UI", sans-serif;
+    -fx-font-size: 11pt;
+    -fx-background-color: linear-gradient(to bottom right, #e0e7ff, #f5f3ff 55%, #fce7f3);
+}
+
+/* 白色卡片 */
+#card {
+    -fx-background-color: white;
+    -fx-background-radius: 20px;
+    -fx-padding: 28px 32px 28px 32px;
+    -fx-effect: dropshadow(gaussian, rgba(49, 46, 129, 0.18), 28, 0, 0, 10);
+}
+
+/* ---------------------------------------------------------------- 標題 */
+
+#title {
+    -fx-font-size: 26pt;
+    -fx-font-weight: bold;
+    -fx-text-fill: #312e81;
+}
+
+.subtitle {
+    -fx-text-fill: #64748b;
+}
+
+/* 小標題：「答案的範圍」、「猜過的數字」 */
+.caption {
+    -fx-font-size: 9.5pt;
+    -fx-text-fill: #94a3b8;
+}
+
+/* ---------------------------------------------------------------- 答案的範圍 */
+
+#rangeLabel {
+    -fx-font-size: 30pt;
+    -fx-font-weight: bold;
+    -fx-text-fill: #4f46e5;
+}
+
+/* 灰色底條代表 1～100 */
+#rangeTrack {
+    -fx-background-color: #e2e8f0;
+    -fx-background-radius: 5px;
+}
+
+/* 亮的那一段代表答案可能的範圍 */
+#rangeFill {
+    -fx-background-color: linear-gradient(to right, #6366f1, #a855f7);
+    -fx-background-radius: 5px;
+}
+
+/* ---------------------------------------------------------------- 輸入框和按鈕 */
+
+#guessField {
+    -fx-pref-width: 170px;
+    -fx-font-size: 15pt;
+    -fx-alignment: center;
+    -fx-background-color: white;
+    -fx-background-radius: 10px;
+    -fx-border-color: #cbd5e1;
+    -fx-border-width: 2px;
+    -fx-border-radius: 10px;
+    -fx-padding: 6px 12px;
+}
+
+#guessField:focused {
+    -fx-border-color: #6366f1;   /* 正在輸入時，邊框變成紫色 */
+}
+
+#guessButton {
+    -fx-background-color: #4f46e5;
+    -fx-text-fill: white;
+    -fx-font-size: 15pt;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10px;
+    -fx-padding: 6px 24px;
+    -fx-cursor: hand;            /* 滑鼠變成手指 */
+}
+
+#guessButton:hover {
+    -fx-background-color: #4338ca;
+}
+
+#guessButton:pressed {
+    -fx-background-color: #3730a3;
+}
+
+#restartButton {
+    -fx-background-color: white;
+    -fx-text-fill: #4f46e5;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10px;
+    -fx-border-color: #c7d2fe;
+    -fx-border-width: 2px;
+    -fx-border-radius: 10px;
+    -fx-padding: 6px 22px;
+    -fx-cursor: hand;
+}
+
+#restartButton:hover {
+    -fx-background-color: #eef2ff;
+}
+
+/* 猜中之後，「重新開始」變成綠色的主要按鈕 */
+#restartButton.primary {
+    -fx-background-color: #16a34a;
+    -fx-border-color: #16a34a;
+    -fx-text-fill: white;
+}
+
+#restartButton.primary:hover {
+    -fx-background-color: #15803d;
+    -fx-border-color: #15803d;
+}
+
+/* ---------------------------------------------------------------- 提示和次數 */
+
+#hintLabel {
+    -fx-font-size: 20pt;
+    -fx-font-weight: bold;
+}
+
+#hintLabel.hint-info {
+    -fx-font-size: 13pt;
+    -fx-text-fill: #475569;
+}
+
+#hintLabel.hint-high {
+    -fx-text-fill: #ea580c;      /* 太大：橘色 */
+}
+
+#hintLabel.hint-low {
+    -fx-text-fill: #2563eb;      /* 太小：藍色 */
+}
+
+#hintLabel.hint-win {
+    -fx-text-fill: #16a34a;      /* 答對：綠色 */
+}
+
+#hintLabel.hint-error {
+    -fx-font-size: 13pt;
+    -fx-text-fill: #dc2626;      /* 輸入錯誤：紅色 */
+}
+
+#countLabel {
+    -fx-text-fill: #64748b;
+}
+
+/* ---------------------------------------------------------------- 猜過的數字 */
+
+.chip {
+    -fx-font-size: 10pt;
+    -fx-font-weight: bold;
+    -fx-background-radius: 999px;   /* 很大的圓角 = 膠囊形狀 */
+    -fx-padding: 3px 10px;
+}
+
+.chip.too-big {
+    -fx-background-color: #ffedd5;
+    -fx-text-fill: #c2410c;
+}
+
+.chip.too-small {
+    -fx-background-color: #dbeafe;
+    -fx-text-fill: #1d4ed8;
+}
+
+.chip.correct {
+    -fx-background-color: #dcfce7;
+    -fx-text-fill: #15803d;
+}
+
+.placeholder {
+    -fx-font-size: 10pt;
+    -fx-text-fill: #cbd5e1;
+    -fx-padding: 3px 0;
+}
